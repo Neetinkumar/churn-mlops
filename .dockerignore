@@ -1,0 +1,16 @@
+venv/
+.venv/
+.git/
+.dvc/
+data/
+models/
+notebooks/
+tests/
+mlruns/
+mlflow.db
+.env
+**/__pycache__/
+*.pyc
+metrics.json
+dvc.yaml
+dvc.lock
