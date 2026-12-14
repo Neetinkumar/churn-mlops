@@ -93,7 +93,8 @@ def main() -> None:
                 if k not in ("logreg", "random_forest", "data", "model_path", "metrics_path")
             }
         )
-        mlflow.log_params({f"{cfg['model_type']}.{k}": v for k, v in cfg[cfg["model_type"]].items()})
+        model_params = cfg[cfg["model_type"]]
+        mlflow.log_params({f"{cfg['model_type']}.{k}": v for k, v in model_params.items()})
         mlflow.log_param("data_rows", len(df))
 
         pipe.fit(X_train, y_train)
@@ -110,7 +111,9 @@ def main() -> None:
 
     Path(cfg["model_path"]).parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipe, cfg["model_path"])
-    json.dump({k: round(v, 4) for k, v in metrics.items()}, open(cfg["metrics_path"], "w"), indent=2)
+    rounded = {k: round(v, 4) for k, v in metrics.items()}
+    with open(cfg["metrics_path"], "w") as f:
+        json.dump(rounded, f, indent=2)
     print(json.dumps(metrics, indent=2))
 
 
