@@ -29,8 +29,8 @@ stages:
       size: 885515
     - path: src/train.py
       hash: md5
-      md5: 00b777362a34e7cb27e89f55be0b173d
-      size: 3798
+      md5: e6e026c6c5f45c2825a4f70282947182
+      size: 3962
     params:
       params.yaml:
         train:
@@ -40,7 +40,7 @@ stages:
           model_type: logreg
           test_size: 0.2
           random_state: 42
-          threshold: 0.4
+          threshold: 0.3
           logreg:
             C: 1.0
           random_forest:
@@ -50,8 +50,8 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: 550313bfd9ddf0aca1d55dfee00133d9
-      size: 102
+      md5: c6a5b41d1b4139a12eebe7f0f8f34472
+      size: 100
     - path: models/model.joblib
       hash: md5
       md5: 6d7a67c9e63ea37bd098a3d9d4041559

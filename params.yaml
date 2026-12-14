@@ -5,10 +5,16 @@ train:
   model_type: logreg  # logreg | random_forest
   test_size: 0.2
   random_state: 42
-  threshold: 0.4             # flag customer as churn if probability >= threshold
+  threshold: 0.3            # flag customer as churn if probability >= threshold
   logreg:
     C: 1.0
   random_forest:
     n_estimators: 100
     max_depth: 8
     min_samples_leaf: 5
+
+# Business assumptions used to pick the threshold (change these to match reality)
+threshold_tuning:
+  offer_cost: 20             # cost of one retention offer, in $
+  churn_loss: 400            # revenue lost if a customer churns, in $
+  offer_success_rate: 0.5    # fraction of would-be churners the offer actually saves

@@ -66,17 +66,22 @@ def evaluate(pipe: Pipeline, X, y, threshold: float) -> dict:
     }
 
 
-def main() -> None:
-    cfg = yaml.safe_load(open("params.yaml"))["train"]
+def load_split(cfg: dict):
+    """Load the data and split it. Shared with tune_threshold.py so both use the SAME test set."""
     df = pd.read_csv(cfg["data"])
     X, y = df.drop(columns=[TARGET]), df[TARGET]
-    X_train, X_test, y_train, y_test = train_test_split(
+    return df, *train_test_split(
         X,
         y,
         test_size=cfg["test_size"],
         random_state=cfg["random_state"],
         stratify=y,  # keep the churn ratio equal in both splits
     )
+
+
+def main() -> None:
+    cfg = yaml.safe_load(open("params.yaml"))["train"]
+    df, X_train, X_test, y_train, y_test = load_split(cfg)
     pipe = build_pipeline(cfg, X_train)
 
     mlflow.set_experiment("churn")
