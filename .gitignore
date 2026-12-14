@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 mlruns/
 # DVC-tracked paths are added automatically by `dvc add`
+logs/
+reports/

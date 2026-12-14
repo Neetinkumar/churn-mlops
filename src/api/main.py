@@ -4,8 +4,11 @@ Run:  uvicorn src.api.main:app --reload
 Docs: http://127.0.0.1:8000/docs
 MLflow settings come from the same environment variables as training (.env).
 """
+import json
 import os
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from pathlib import Path
 
 import mlflow.sklearn
 import pandas as pd
@@ -15,6 +18,21 @@ from mlflow.models import get_model_info
 from pydantic import BaseModel, Field
 
 MODEL_URI = os.getenv("MODEL_URI", "models:/churn-model@champion")
+PREDICTION_LOG = Path(os.getenv("PREDICTION_LOG", "logs/predictions.jsonl"))
+
+
+def log_prediction(features: dict, probability: float, will_churn: bool, path: Path | None = None):
+    """Append one prediction to a JSON-lines file. The monitor reads this file later."""
+    path = path or PREDICTION_LOG
+    record = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        **features,
+        "churn_probability": probability,
+        "will_churn": will_churn,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a") as f:
+        f.write(json.dumps(record) + "\n")
 
 
 class Customer(BaseModel):
@@ -91,9 +109,14 @@ def predict(customer: Customer):
         raise HTTPException(503, "Model not loaded")
     row = pd.DataFrame([customer.model_dump()])
     proba = float(state["model"].predict_proba(row)[0, 1])
+    will_churn = proba >= state["threshold"]
+    try:
+        log_prediction(customer.model_dump(), round(proba, 4), bool(will_churn))
+    except OSError:
+        pass  # never fail a prediction because logging failed
     return Prediction(
         churn_probability=round(proba, 4),
-        will_churn=proba >= state["threshold"],
+        will_churn=will_churn,
         threshold=state["threshold"],
         model_version=state["version"],
     )

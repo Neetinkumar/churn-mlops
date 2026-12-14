@@ -24,3 +24,10 @@ register:
   alias: champion
   gate_metric: pr_auc        # a new model must beat the current champion on this
   min_recall: 0.8            # and must catch at least this share of churners
+
+monitor:
+  reference_data: data/processed/telco_churn.csv
+  prediction_log: logs/predictions.jsonl
+  min_rows: 100              # don't judge drift on fewer rows than this
+  p_threshold: 0.001         # a feature drifts if its test p-value is below this
+  flag_rate_tolerance: 0.10  # max allowed change (absolute) in the share flagged as churn
