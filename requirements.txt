@@ -7,3 +7,6 @@ pyyaml
 pytest
 ruff
 pandera
+fastapi
+uvicorn
+httpx

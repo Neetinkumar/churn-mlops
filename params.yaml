@@ -18,3 +18,9 @@ threshold_tuning:
   offer_cost: 20             # cost of one retention offer, in $
   churn_loss: 400            # revenue lost if a customer churns, in $
   offer_success_rate: 0.5    # fraction of would-be churners the offer actually saves
+
+register:
+  model_name: churn-model
+  alias: champion
+  gate_metric: pr_auc        # a new model must beat the current champion on this
+  min_recall: 0.8            # and must catch at least this share of churners
