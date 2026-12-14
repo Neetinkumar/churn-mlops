@@ -1,0 +1,22 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python -m src.preprocess
+    deps:
+    - path: data/raw/telco_churn.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/preprocess.py
+      hash: md5
+      md5: acd5cb5408279c68b85a0a2058b18bee
+      size: 1094
+    - path: src/validate.py
+      hash: md5
+      md5: 797f16e3cbc8e1abcb4712362d7c71c7
+      size: 2124
+    outs:
+    - path: data/processed/telco_churn.csv
+      hash: md5
+      md5: b5faaa0cf0adc33361689ac64fe32de5
+      size: 885515

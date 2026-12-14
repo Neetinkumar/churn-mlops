@@ -1,0 +1,9 @@
+stages:
+  preprocess:
+    cmd: python -m src.preprocess
+    deps:
+    - data/raw/telco_churn.csv
+    - src/preprocess.py
+    - src/validate.py
+    outs:
+    - data/processed/telco_churn.csv
