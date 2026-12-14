@@ -7,3 +7,15 @@ stages:
     - src/validate.py
     outs:
     - data/processed/telco_churn.csv
+  train:
+    cmd: python -m src.train
+    deps:
+    - data/processed/telco_churn.csv
+    - src/train.py
+    params:
+    - train
+    outs:
+    - models/model.joblib
+    metrics:
+    - metrics.json:
+        cache: false

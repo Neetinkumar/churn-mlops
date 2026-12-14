@@ -20,3 +20,39 @@ stages:
       hash: md5
       md5: b5faaa0cf0adc33361689ac64fe32de5
       size: 885515
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/telco_churn.csv
+      hash: md5
+      md5: b5faaa0cf0adc33361689ac64fe32de5
+      size: 885515
+    - path: src/train.py
+      hash: md5
+      md5: 00b777362a34e7cb27e89f55be0b173d
+      size: 3798
+    params:
+      params.yaml:
+        train:
+          data: data/processed/telco_churn.csv
+          model_path: models/model.joblib
+          metrics_path: metrics.json
+          model_type: logreg
+          test_size: 0.2
+          random_state: 42
+          threshold: 0.4
+          logreg:
+            C: 1.0
+          random_forest:
+            n_estimators: 100
+            max_depth: 8
+            min_samples_leaf: 5
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 550313bfd9ddf0aca1d55dfee00133d9
+      size: 102
+    - path: models/model.joblib
+      hash: md5
+      md5: 6d7a67c9e63ea37bd098a3d9d4041559
+      size: 7530
